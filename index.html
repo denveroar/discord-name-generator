@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4-Char Name Generator</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #0d0f16;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+.container {
+  width: 90%;
+  max-width: 390px;
+  padding: 30px;
+  text-align: center;
+  background: #171a25;
+  border: 1px solid #303548;
+  border-radius: 18px;
+}
+h1 { font-size: 23px; }
+p { color: #a4abc0; }
+#name {
+  margin: 25px 0;
+  padding: 22px;
+  font-size: 36px;
+  font-weight: bold;
+  letter-spacing: 5px;
+  background: #0d0f16;
+  border-radius: 12px;
+}
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  border: 0;
+  border-radius: 9px;
+  background: #5865f2;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:hover { background: #4752c4; }
+#status { font-size: 13px; margin-top: 15px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>4-Char Generator</h1>
+  <p>Generate random 4-character names</p>
+
+  <div id="name">----</div>
+
+  <button onclick="generate()">Generate Name</button>
+  <button onclick="copyName()">Copy Name</button>
+
+  <div id="status"></div>
+</div>
+
+<script>
+const chars = "abcdefghijklmnopqrstuvwxyz0123456789._";
+let currentName = "";
+
+function generate() {
+  currentName = Array.from(
+    crypto.getRandomValues(new Uint8Array(4)),
+    n => chars[n % chars.length]
+  ).join("");
+
+  document.getElementById("name").textContent = currentName;
+  document.getElementById("status").textContent = "";
+}
+
+async function copyName() {
+  if (!currentName) generate();
+
+  try {
+    await navigator.clipboard.writeText(currentName);
+    document.getElementById("status").textContent = "Copied!";
+  } catch {
+    document.getElementById("status").textContent = "Copy unavailable.";
+  }
+}
+
+generate();
+</script>
+</body>
+</html>
